@@ -12,21 +12,57 @@ namespace ConsoleApp1
         public string barName { get; set; }
         public List<coctail> menu { get; set; }
         public string address { get; set; }
-        public barClass(string bartenderName, string barName, List<coctail> menu, string address)
+        public barClass(string bartenderName, string barName, string address)
         {
             this.bartenderName = bartenderName;
             this.barName = barName;
-            this.menu = menu;
             this.address = address;
         }
-        public barClass(string[] data, List<coctail> menu)
+        public barClass(List<coctail> menu)
         {
-            bartenderName = data[0];
-            barName = data[1];
-            address = data[2];
             this.menu = menu;
         }
+        public void order(string coctailName)
+        {
+            int i = 1;
+            foreach (var x in menu)
+            {
+                if (x.name == coctailName)
+                {
+                    Console.WriteLine($"You ordered {x.name} with {x.percentage}% alcohol, it contains alcohol: {x.containsAlcohol}, it's {x.dl} dl, the type of alcohol is {x.alchocolType} and it costs {x.price}.");
+                    i++;
+                    
+                }
+                else if (i == menu.Count)
+                {
+                    Console.WriteLine("We don't have that coctail.");
+                }
 
+            }
+        }
+        public override string ToString() 
+        {
+            return $"{bartenderName} {barName} {address}";
+        }
+        public void pay(string paymentMethod)
+        {
+
+            switch (paymentMethod)
+            {
+                case "cash":
+                    Console.WriteLine("You paid with cash.");
+                    break;
+                case "card":
+                    Console.WriteLine("You paid with card.");
+                    break;
+                case "mobile":
+                    Console.WriteLine("You paid with mobile.");
+                    break;
+                default:
+                    Console.WriteLine("Invalid payment method.");
+                    break;
+            }
+        }
     }
     
 }
